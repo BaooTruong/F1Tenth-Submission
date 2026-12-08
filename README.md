@@ -2,15 +2,33 @@
 
 ## 1. Author Information
 
-| Information | Details |
-|---|---|
-| Full Name | Truong Pham Gia Bao |
-| University | Tongmyong University |
-| Country | South Korea |
+| Information    | Details                                    |
+| -------------- | ------------------------------------------ |
+| Full Name      | Truong Pham Gia Bao                        |
+| University     | Tongmyong University                       |
+| Country        | South Korea                                |
+| Course         | Autonomous Vehicles                        |
+| Project        | Reactive Controller Competition in F1TENTH |
+| Assigned Track | São Paulo                                  |
 
----
+## 2. Project Overview
 
-## 2. Main Features
+This project focuses on developing an autonomous racing system using F1TENTH Gym and ROS 2 Humble.
+
+The main objective is to implement a reactive Follow-the-Gap controller for autonomous navigation and obstacle avoidance.
+
+The project also includes multi-vehicle racing, static and dynamic obstacle challenges, lap counting, lap-time monitoring, and ROS bag recording.
+
+## 3. Development Environment
+
+- **Operating System:** Ubuntu 22.04
+- **ROS:** ROS 2 Humble
+- **Simulator:** F1TENTH Gym
+- **Visualization:** RViz2
+- **Programming:** Python and C++
+- **Racing Track:** São Paulo
+
+## 4. Main Features
 
 - **Reactive Controller:** Follow-the-Gap algorithm for autonomous driving.
 - **LiDAR Obstacle Avoidance:** Detecting obstacles and selecting safe driving directions.
@@ -19,137 +37,165 @@
 - **Multi-Vehicle Simulation:** One Ego vehicle and three opponent vehicles.
 - **Lap Counter:** Automatically monitoring completed laps.
 - **Lap Time Monitoring:** Recording lap-time information.
-- **Race Monitor:** Displaying real-time race information and vehicle status.
+- **ROS Bag Recording:** Recording and replaying simulation data.
+- **Visualization:** Real-time simulation using RViz2.
 
----
+## 5. Project Structure
 
-## 3. Project Structure
+| Directory              | Description                                     |
+| ---------------------- | ----------------------------------------------- |
+| `src/controllers/`     | Autonomous driving controllers and race monitor |
+| `src/f1tenth_gym_ros/` | Simulation package and maps                     |
+| `src/path_planning/`   | Path planning tools                             |
+| `src/waypoints/`       | Waypoint data                                   |
+| `Laboratories/`        | Seven laboratory reports                        |
+| `videos/`              | Demonstration videos                            |
+| `img/`                 | Project images                                  |
+| `runsim`               | Simulation startup script                       |
 
-```text
-F1Tenth-Repository/
-│
-├── src/
-│   ├── controllers/
-│   │   └── controllers/
-│   │       ├── follow_the_gap.py
-│   │       ├── race_monitor.py
-│   │       └── ...
-│   │
-│   └── f1tenth_gym_ros/
-│       ├── maps/
-│       ├── launch/
-│       └── config/
-│
-├── img/
-│   ├── race_monitor.png
-│   ├── lap_counts_output.png
-│   ├── lap_times_output.png
-│   └── race_monitor_summary.png
-│
-├── runsim
-└── README.md
+## 6. How to Launch the Complete System
+
+**Step 1 – Launch the Simulator**
+
+Open Terminal 1:
+
 ```
-
----
-
-## 4. How to Run the Project
-
-### Step 1: Open the project directory
-
-```bash
 cd ~/F1Tenth-Repository
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 launch f1tenth_gym_ros gym_bridge_launch.py
 ```
 
-### Step 2: Start the simulation
+**Step 2 – Start Car 1**
 
-```bash
-./runsim
+Open Terminal 2:
+
+```
+cd ~/F1Tenth-Repository
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+
+ros2 run controllers opponent_node --ros-args \
+-p scan_topic:=/opp_scan \
+-p drive_topic:=/opp_drive
 ```
 
-### Step 3: Monitor the simulation
+**Step 3 – Start Car 2**
 
-Open RViz to observe:
-- Ego vehicle movement.
-- LiDAR scan data.
-- Map and obstacles.
-- Opponent vehicles.
+Open Terminal 3:
 
-### Step 4: Observe autonomous driving
+```
+cd ~/F1Tenth-Repository
+source /opt/ros/humble/setup.bash
+source install/setup.bash
 
-The Ego vehicle uses the Follow-the-Gap algorithm to detect obstacles and select a safe driving direction.
+ros2 run controllers opponent_node --ros-args \
+-p scan_topic:=/opp_scan_2 \
+-p drive_topic:=/opp_drive_2
+```
 
-### Step 5: Monitor race information
+**Step 4 – Start Car 3**
 
-The Race Monitor tracks:
-- Completed laps.
-- Lap counts.
-- Lap times.
-- Race status.
+Open Terminal 4:
 
-### Step 6: Stop the simulation
+```
+cd ~/F1Tenth-Repository
+source /opt/ros/humble/setup.bash
+source install/setup.bash
 
-Press `Ctrl + C` in the terminal running the simulation.
+ros2 run controllers opponent_node --ros-args \
+-p scan_topic:=/opp_scan_3 \
+-p drive_topic:=/opp_drive_3
+```
 
----
+**Step 5 – Start Car 4**
 
-## 5. Demo Videos
+Open Terminal 5:
 
-### Main Project Demonstration
+```
+cd ~/F1Tenth-Repository
+source /opt/ros/humble/setup.bash
+source install/setup.bash
 
-This video demonstrates the autonomous racing simulation, including obstacle avoidance and multi-vehicle racing.
+ros2 run controllers gap_node
+```
 
-[![Main Project Demonstration](https://img.youtube.com/vi/Zsa4oP5Zw2A/0.jpg)](https://www.youtube.com/watch?v=Zsa4oP5Zw2A)
+**Step 6 – Start Race Monitor**
 
-**YouTube:** https://www.youtube.com/watch?v=Zsa4oP5Zw2A
+Open Terminal 6:
 
-### Race Monitoring Update
+```
+cd ~/F1Tenth-Repository
+source /opt/ros/humble/setup.bash
+source install/setup.bash
 
-This video demonstrates the additional lap counter and lap-time monitoring features.
+ros2 run controllers race_monitor
+```
 
-[![Race Monitoring Update](https://img.youtube.com/vi/cHzKhxgB9Jk/0.jpg)](https://www.youtube.com/watch?v=cHzKhxgB9Jk)
+### Race Monitoring Results
 
-**YouTube:** https://www.youtube.com/watch?v=cHzKhxgB9Jk
-
----
-
-## 6. Race Monitoring Results
-
-### 1. Race Monitor
-
-The Race Monitor provides an overview of the racing simulation and displays race-related information.
+**1. Race Monitor**
 
 ![Race Monitor](img/race_monitor.png)
 
-### 3. Lap Counter Output
-
-The Lap Counter records the number of completed laps for each vehicle.
+**3. Lap Counter Output**
 
 ![Lap Counter Output](img/lap_counts_output.png)
 
-### 4. Lap Time Output
-
-The Lap Time Monitor records and displays the time taken to complete each lap.
+**4. Lap Time Output**
 
 ![Lap Time Output](img/lap_times_output.png)
 
-### 5. Race Monitor Summary
-
-The Race Monitor Summary provides an overview of the collected lap counts and lap-time information.
+**5. Race Monitor Summary**
 
 ![Race Monitor Summary](img/race_monitor_summary.png)
 
----
+## 7. Lap Counter and Lap Time Monitoring
 
-## 7. Conclusion
+Check completed laps:
 
-This project implements an autonomous racing system using ROS 2 and the F1TENTH Gym simulator.
+```
+ros2 topic echo /competition/lap_counts
+```
 
-The system combines the Follow-the-Gap algorithm, LiDAR-based obstacle avoidance, multi-vehicle simulation, lap counting, and lap-time monitoring.
+Check lap times:
 
-The project demonstrates autonomous navigation, obstacle avoidance, and race performance monitoring in a simulated racing environment.
+```
+ros2 topic echo /competition/lap_times
+```
+
+Get the latest lap-count message once:
+
+```
+ros2 topic echo /competition/lap_counts --once
+```
+
+## 8. Laboratory Reports
+
+The project includes seven laboratory exercises:
+
+Lab 1 | Lab 2 | Lab 3 | Lab 4 | Lab 5 | Lab 6 | Lab 7
+
+## 9. Demonstration Videos
+
+**Main Project Demonstration**
+
+[Watch Main Project Video](https://www.youtube.com/watch?v=Zsa4oP5Zw2A)
+
+**Lap Counter and Lap Time Update**
+
+[Watch Lap Monitoring Update](https://www.youtube.com/watch?v=cHzKhxgB9Jk)
+
+## 10. Conclusion
+
+This project demonstrates the implementation of a reactive Follow-the-Gap controller using ROS 2 and the F1TENTH simulation environment.
+
+It combines autonomous driving, LiDAR-based obstacle avoidance, multi-vehicle racing, lap counting, and lap-time monitoring.
+
+The project provides practical experience in autonomous vehicle development and reactive racing algorithms.
 
 ---
 
 **Author:** Truong Pham Gia Bao  
 **University:** Tongmyong University  
-**Country:** South Korea
+**Project:** F1TENTH Reactive Controller Competition
